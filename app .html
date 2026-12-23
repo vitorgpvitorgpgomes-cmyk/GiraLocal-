@@ -1,0 +1,1241 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>GiraLocal — José Bonifácio - SP</title>
+<style>
+  :root{
+    --bg:#f2f6f0; --card:#fff; --primary:#16a34a; --primary-dark:#14532d; --primary-soft:#dcfce7;
+    --text:#12211a; --muted:#5f7267; --border:#dce8dc; --accent:#f97316; --accent-soft:#fff3e6;
+    --whats:#1faa55; --danger:#dc2626; --amber:#b45309; --amber-soft:#fef3c7;
+    --shadow:0 2px 10px rgba(20,83,45,.08); --radius:16px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);
+    padding-bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  button,input,select,textarea{font:inherit}
+  button{cursor:pointer}
+  .hidden{display:none!important}
+
+  header{position:sticky;top:0;z-index:30;color:#fff;padding:14px 16px 14px;
+    background:linear-gradient(135deg,#15803d,#16a34a 55%,#22c55e);box-shadow:0 4px 16px rgba(20,83,45,.25)}
+  .wrap{max-width:880px;margin:0 auto}
+  .brand{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+  .brand-left{display:flex;align-items:center;gap:10px;min-width:0}
+  .logo{width:44px;height:44px;flex:0 0 auto;border-radius:13px;background:rgba(255,255,255,.18);
+    display:grid;place-items:center;font-size:24px;border:1px solid rgba(255,255,255,.35)}
+  .brand h1{margin:0;font-size:1.45rem;font-weight:900;letter-spacing:-.4px;line-height:1}
+  .brand small{display:block;font-size:.78rem;font-weight:600;opacity:.92;margin-top:3px}
+  .city-pill{flex:0 0 auto;font-size:.8rem;background:#fff;color:var(--primary-dark);padding:7px 11px;border-radius:999px;font-weight:800}
+  .search-row{display:flex;gap:8px}
+  .search-box{flex:1;min-width:0;border:none;border-radius:13px;padding:13px 14px 13px 42px;font-size:1rem;outline:none;background:#fff;color:var(--text);
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235f7267' stroke-width='2.4'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:13px center;background-size:19px}
+  .search-box:focus{box-shadow:0 0 0 3px rgba(255,255,255,.45)}
+
+  main{padding:14px 16px 8px}
+  .hero{background:linear-gradient(120deg,#14532d,#166534);color:#fff;border-radius:18px;padding:16px 18px;margin-bottom:14px;
+    display:flex;justify-content:space-between;align-items:center;gap:12px;box-shadow:var(--shadow)}
+  .hero h2{margin:0 0 4px;font-size:1.12rem;line-height:1.25}
+  .hero p{margin:0;font-size:.88rem;opacity:.92;line-height:1.4}
+  .hero-emoji{font-size:42px;flex:0 0 auto}
+  .btn-indicar{margin-top:12px;border:none;background:#facc15;color:#14532d;padding:11px 18px;border-radius:999px;
+    font-size:.95rem;font-weight:900;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+  .btn-indicar:active{transform:scale(.97)}
+  .stats{display:flex;gap:8px;margin-bottom:14px}
+  .stat{flex:1;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:10px 8px;text-align:center;box-shadow:var(--shadow)}
+  .stat b{display:block;font-size:1.15rem;color:var(--primary-dark)}
+  .stat span{font-size:.74rem;color:var(--muted);font-weight:700}
+
+  .cats{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+  .cat-btn{border:1.5px solid var(--border);background:var(--card);color:var(--text);padding:10px 15px;min-height:44px;
+    border-radius:999px;font-size:.92rem;font-weight:800;box-shadow:var(--shadow)}
+  .cat-btn.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+  .section-title{font-size:1.05rem;font-weight:900;margin:6px 2px 10px}
+  .section-sub{color:var(--muted);font-size:.86rem;margin:-6px 2px 12px;line-height:1.4}
+
+  .grid{display:grid;grid-template-columns:1fr;gap:12px}
+  @media(min-width:640px){.grid{grid-template-columns:1fr 1fr}}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow)}
+  .store-card{display:flex;flex-direction:column}
+  .card-top{display:flex;gap:12px;align-items:flex-start}
+  .avatar{width:56px;height:56px;flex:0 0 auto;border-radius:16px;display:grid;place-items:center;font-size:30px;background:var(--primary-soft)}
+  .avatar.c-comida{background:#ffedd5}.avatar.c-comercio{background:#fce7f3}.avatar.c-servicos{background:#dbeafe}.avatar.c-eventos{background:#ede9fe}
+  .store-head{flex:1;min-width:0}
+  .store-head h3{margin:1px 0 5px;font-size:1.08rem;line-height:1.2}
+  .badges{display:flex;flex-wrap:wrap;gap:5px}
+  .badge{font-size:.72rem;font-weight:800;color:var(--primary-dark);background:var(--primary-soft);padding:3px 9px;border-radius:999px}
+  .badge.exemplo{color:var(--amber);background:var(--amber-soft)}
+  .badge.fee{color:#9a3412;background:var(--accent-soft)}
+  .promo{margin:11px 0 0;font-size:.88rem;background:var(--accent-soft);color:#9a3412;padding:8px 11px;border-radius:10px;font-weight:700;line-height:1.35}
+  .meta{margin:10px 0 0;font-size:.88rem;color:var(--muted);line-height:1.55}
+  .meta b{color:var(--text)}
+  .actions{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+  .btn{flex:1 1 auto;text-align:center;text-decoration:none;border:none;border-radius:12px;padding:12px 10px;min-height:46px;
+    font-size:.92rem;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+  .btn-primary{background:var(--primary);color:#fff}
+  .btn-primary:active{background:var(--primary-dark)}
+  .btn-whats{background:var(--whats);color:#fff}
+  .btn-soft{background:#eef4ee;color:var(--primary-dark)}
+  .btn-ghost{background:#fff;border:1.5px solid var(--border);color:var(--text)}
+  .btn-danger{background:#fef2f2;color:var(--danger);border:1.5px solid #fecaca}
+  .btn-orange{background:var(--accent);color:#fff}
+  .btn:disabled{opacity:.5;cursor:not-allowed}
+  .empty{text-align:center;color:var(--muted);padding:40px 18px;font-size:.98rem;background:var(--card);border:1.5px dashed var(--border);border-radius:var(--radius);line-height:1.5}
+  .empty .big{font-size:40px;display:block;margin-bottom:8px}
+
+  /* Loja / produtos */
+  .back-btn{background:none;border:none;color:var(--primary-dark);font-weight:900;font-size:.98rem;padding:10px 4px;min-height:44px}
+  .product{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--border);
+    border-radius:var(--radius);padding:13px 14px;box-shadow:var(--shadow);margin-bottom:10px}
+  .p-emoji{width:52px;height:52px;flex:0 0 auto;border-radius:14px;background:#f3f8f3;display:grid;place-items:center;font-size:27px;overflow:hidden}
+  .p-emoji.com-foto{width:78px;height:78px;border-radius:16px}
+  .p-foto{width:100%;height:100%;object-fit:cover;display:block}
+  .foto-preview{display:flex;align-items:center;gap:12px;margin-top:10px}
+  .foto-preview img{width:84px;height:84px;object-fit:cover;border-radius:14px;border:1px solid var(--border)}
+  .foto-preview .mini-btn{flex:0 0 auto}
+  .p-info{flex:1;min-width:0}
+  .p-info h4{margin:0 0 2px;font-size:1rem}
+  .p-info p{margin:0;color:var(--muted);font-size:.84rem;line-height:1.35}
+  .p-price{font-weight:900;color:var(--primary-dark);margin-top:4px;font-size:1rem}
+  .qty{display:flex;align-items:center;gap:4px;flex:0 0 auto}
+  .qty button{width:40px;height:40px;border-radius:12px;border:none;font-size:1.25rem;font-weight:900;line-height:1}
+  .qty .minus{background:#eef4ee;color:var(--primary-dark)}
+  .qty .plus{background:var(--primary);color:#fff}
+  .qty b{min-width:26px;text-align:center;font-size:1.02rem}
+  .add-btn{flex:0 0 auto;background:var(--primary);color:#fff;border:none;border-radius:12px;padding:0 16px;min-height:44px;font-weight:900}
+
+  /* Formulários */
+  .form-card label{display:block;font-size:.84rem;font-weight:800;margin:14px 0 5px;color:var(--muted)}
+  .form-card input,.form-card select,.form-card textarea{width:100%;padding:12px;border:1.5px solid var(--border);border-radius:12px;
+    font-size:1rem;outline:none;background:#fff;color:var(--text);min-height:48px}
+  .form-card input:focus,.form-card select:focus,.form-card textarea:focus{border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-soft)}
+  .form-card textarea{min-height:70px;resize:vertical}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  @media(max-width:420px){.row2{grid-template-columns:1fr 1fr;gap:8px}}
+  .hint{font-size:.8rem;color:var(--muted);line-height:1.45;margin-top:6px}
+  .seg{display:flex;background:#e8f0e8;border-radius:13px;padding:4px;gap:4px;margin-top:6px}
+  .seg button{flex:1;border:none;background:transparent;border-radius:10px;padding:11px 6px;min-height:46px;font-weight:800;color:var(--muted);font-size:.92rem}
+  .seg button.active{background:#fff;color:var(--primary-dark);box-shadow:var(--shadow)}
+
+  /* Carrinho */
+  .cart-item{display:flex;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--border)}
+  .cart-item:last-child{border-bottom:none}
+  .totals{margin-top:6px}
+  .totals .line{display:flex;justify-content:space-between;padding:7px 0;font-size:.96rem;color:var(--muted)}
+  .totals .line b{color:var(--text)}
+  .totals .grand{border-top:2px dashed var(--border);margin-top:6px;padding-top:12px;font-size:1.15rem;font-weight:900;color:var(--text)}
+  .totals .grand b{color:var(--primary-dark)}
+
+  /* Painel */
+  .panel-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+  @media(min-width:640px){.panel-grid{grid-template-columns:repeat(4,1fr)}}
+  .kpi{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:14px;box-shadow:var(--shadow)}
+  .kpi span{font-size:.76rem;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.4px}
+  .kpi b{display:block;font-size:1.28rem;margin-top:4px;color:var(--primary-dark)}
+  .kpi.warn b{color:var(--amber)}
+  .list-row{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--border)}
+  .list-row:last-child{border-bottom:none}
+  .list-row .grow{flex:1;min-width:0}
+  .list-row h4{margin:0 0 2px;font-size:.98rem}
+  .list-row p{margin:0;color:var(--muted);font-size:.83rem;line-height:1.4}
+  .mini-btn{border:none;border-radius:10px;padding:9px 12px;min-height:40px;font-weight:800;font-size:.85rem;background:#eef4ee;color:var(--primary-dark);flex:0 0 auto}
+  .mini-btn.danger{background:#fef2f2;color:var(--danger)}
+  .mini-btn.paid{background:var(--primary-soft);color:var(--primary-dark)}
+  .pill-paid{font-size:.72rem;font-weight:900;background:var(--primary-soft);color:var(--primary-dark);padding:3px 9px;border-radius:999px}
+  .pill-pending{font-size:.72rem;font-weight:900;background:var(--amber-soft);color:var(--amber);padding:3px 9px;border-radius:999px}
+  .month-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .month-row input[type=month]{padding:11px;border:1.5px solid var(--border);border-radius:12px;min-height:48px;background:#fff;font-size:1rem}
+  .spacer{height:14px}
+
+  /* Barra inferior */
+  nav{position:fixed;bottom:0;left:0;right:0;z-index:40;background:#fff;border-top:1px solid var(--border);
+    display:flex;box-shadow:0 -4px 18px rgba(20,83,45,.10);
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+  .nav-inner{display:flex;width:100%;max-width:880px;margin:0 auto}
+  .nav-btn{flex:1;border:none;background:none;font-size:.78rem;font-weight:800;color:var(--muted);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:8px 2px 7px;min-height:60px;position:relative}
+  .nav-btn .ico{font-size:21px;line-height:1.15}
+  .nav-btn.active{color:var(--primary)}
+  .cart-badge{position:absolute;top:5px;left:calc(50% + 4px);background:var(--accent);color:#fff;font-size:.7rem;font-weight:900;
+    min-width:20px;height:20px;border-radius:999px;display:grid;place-items:center;padding:0 5px}
+
+  /* Modal + toast */
+  .overlay{position:fixed;inset:0;background:rgba(10,30,18,.55);z-index:60;display:grid;place-items:end center;padding:0}
+  @media(min-width:640px){.overlay{place-items:center;padding:20px}}
+  .modal{background:#fff;width:100%;max-width:560px;max-height:92dvh;overflow-y:auto;border-radius:22px 22px 0 0;padding:20px 18px calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  @media(min-width:640px){.modal{border-radius:22px}}
+  .modal h3{margin:0 0 4px;font-size:1.2rem}
+  .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(92px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    background:var(--primary-dark);color:#fff;font-weight:700;font-size:.92rem;padding:13px 18px;border-radius:14px;z-index:80;
+    box-shadow:0 8px 24px rgba(0,0,0,.25);max-width:calc(100vw - 32px);text-align:center;line-height:1.4}
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="brand">
+      <div class="brand-left">
+        <div class="logo" aria-hidden="true">🛵</div>
+        <div>
+          <h1>GiraLocal</h1>
+          <small>Peça das lojas da sua cidade</small>
+        </div>
+      </div>
+      <span class="city-pill">📍 José Bonifácio - SP</span>
+    </div>
+    <div class="search-row">
+      <input id="searchInput" class="search-box" type="search" placeholder="Buscar loja ou produto..." aria-label="Buscar loja ou produto">
+    </div>
+  </div>
+</header>
+
+<!-- EXPLORAR -->
+<main id="view-explore" class="wrap">
+  <div class="hero">
+    <div>
+      <h2>Comida, comércio e serviços da cidade num lugar só</h2>
+      <p>Escolha a loja, monte o pedido e envie pelo WhatsApp dela.</p>
+      <button class="btn-indicar" onclick="indicarGiraLocal()">📲 INDICAR NO WHATSAPP</button>
+    </div>
+    <div class="hero-emoji" aria-hidden="true">🛍️</div>
+  </div>
+  <div class="stats" id="statsBar"></div>
+  <div id="catsBar" class="cats" role="tablist" aria-label="Categorias"></div>
+  <h2 class="section-title" id="listTitle">Lojas e locais</h2>
+  <div id="listView" class="grid"></div>
+  <p class="hint" style="text-align:center;margin-top:16px">Lojas marcadas <b>EXEMPLO</b> são fictícias, só para testar o aplicativo.</p>
+</main>
+
+<!-- LOJA -->
+<main id="view-store" class="wrap hidden">
+  <button class="back-btn" onclick="showView('explore')">← Voltar</button>
+  <div id="storeDetail"></div>
+</main>
+
+<!-- CARRINHO -->
+<main id="view-cart" class="wrap hidden">
+  <h2 class="section-title">🛒 Seu pedido</h2>
+  <div id="cartContent"></div>
+</main>
+
+<!-- CADASTRAR -->
+<main id="view-add" class="wrap hidden">
+  <h2 class="section-title">➕ Cadastrar no GiraLocal</h2>
+  <p class="section-sub">Cadastre uma loja, serviço ou evento de José Bonifácio. Fica online, visível para todo mundo.</p>
+  <div class="card hidden" id="addLoginAviso" style="text-align:center"><span style="font-size:40px;display:block;margin-bottom:8px">👑</span><p style="margin:0 0 12px;line-height:1.5">Cadastrar loja é só para o dono do GiraLocal.<br>Faça login no Painel primeiro.</p><button class="btn btn-primary" style="width:100%" onclick="showView('panel')">Ir para o Painel do dono</button></div>
+  <div class="card form-card hidden" id="addFormCard">
+    <label for="fNome">Nome do local *</label>
+    <input id="fNome" type="text" placeholder="Ex.: Lanchonete do Zé">
+    <div class="row2">
+      <div>
+        <label for="fCat">Categoria</label>
+        <select id="fCat">
+          <option>Comida</option><option>Comércio</option><option>Serviços</option><option>Eventos</option>
+        </select>
+      </div>
+      <div>
+        <label for="fEmoji">Ícone</label>
+        <select id="fEmoji">
+          <option value="🏪">🏪 Loja</option><option value="🍔">🍔 Lanche</option><option value="🍕">🍕 Pizza</option>
+          <option value="🥖">🥖 Padaria</option><option value="🛒">🛒 Mercado</option><option value="👕">👕 Roupa</option>
+          <option value="🔧">🔧 Serviço</option><option value="💈">💈 Barbearia</option><option value="💅">💅 Beleza</option>
+          <option value="🎉">🎉 Evento</option><option value="💊">💊 Farmácia</option><option value="🧱">🧱 Construção</option>
+        </select>
+      </div>
+    </div>
+    <label for="fEndereco">Endereço</label>
+    <input id="fEndereco" type="text" placeholder="Ex.: Av. Principal, 120 - Centro">
+    <label for="fHorario">Horário de funcionamento</label>
+    <input id="fHorario" type="text" placeholder="Ex.: Seg a Sáb, 07h às 19h">
+    <label for="fWhats">WhatsApp da loja (com DDD)</label>
+    <input id="fWhats" type="tel" inputmode="tel" placeholder="Ex.: 17 99999-9999">
+    <label for="fPromo">Destaque / promoção (opcional)</label>
+    <input id="fPromo" type="text" placeholder="Ex.: 10% off pagando no Pix">
+    <div class="row2">
+      <div>
+        <label for="fTaxa">Taxa de entrega (R$)</label>
+        <input id="fTaxa" type="text" inputmode="decimal" placeholder="Ex.: 5,00">
+      </div>
+      <div>
+        <label for="fComissao">Minha comissão (%)</label>
+        <input id="fComissao" type="text" inputmode="decimal" placeholder="Ex.: 10">
+      </div>
+    </div>
+    <p class="hint">A comissão é o combinado entre você e a loja por cada venda vinda do GiraLocal. Ela aparece só no seu Painel.</p>
+    <div class="spacer"></div>
+    <button class="btn btn-primary" style="width:100%" onclick="salvarLocal()">Salvar local</button>
+  </div>
+</main>
+
+<!-- PAINEL DO DONO -->
+<main id="view-panel" class="wrap hidden">
+  <h2 class="section-title">👑 Painel do dono</h2>
+  <p class="section-sub">Suas lojas, suas vendas e a comissão que cada loja te deve.</p>
+  <div class="card form-card" id="panelLogin">
+    <h3 style="margin:0">🔐 Entrar no painel</h3>
+    <p class="hint">Só o dono do GiraLocal entra aqui. A senha fica no servidor (variável SENHA_DONO no Render).</p>
+    <label for="loginSenha">Senha do dono</label>
+    <input id="loginSenha" type="password" placeholder="Digite sua senha" autocomplete="current-password">
+    <div class="spacer"></div>
+    <button class="btn btn-primary" style="width:100%" onclick="fazerLogin()">Entrar</button>
+  </div>
+  <div id="panelConteudo" class="hidden">
+
+  <div class="card" style="margin-bottom:12px">
+    <label for="monthFilter" style="font-weight:800;font-size:.86rem;color:var(--muted);display:block;margin-bottom:7px">MÊS DAS VENDAS</label>
+    <div class="month-row">
+      <input type="month" id="monthFilter" onchange="renderPanel()">
+      <button class="mini-btn" id="allMonthsBtn" onclick="toggleAllMonths()">Ver todos os meses</button>
+    </div>
+  </div>
+
+  <div class="panel-grid" id="kpis"></div>
+
+  <div class="card" style="margin-bottom:12px">
+    <h3 style="margin:0 0 4px">💰 Comissão por loja</h3>
+    <p class="hint" style="margin:0 0 6px">No mês escolhido. Toque em “Recebi” quando a loja pagar tudo que deve.</p>
+    <div id="commissionByStore"></div>
+  </div>
+
+  <div class="card form-card" style="margin-bottom:12px">
+    <h3 style="margin:0">✍️ Registrar venda</h3>
+    <p class="hint">Pedido que chegou pelo GiraLocal e você quer lançar na mão. Pedidos enviados pelo carrinho já entram aqui sozinhos.</p>
+    <label for="saleStore">Loja</label>
+    <select id="saleStore"></select>
+    <div class="row2">
+      <div>
+        <label for="saleAmount">Valor da venda (R$)</label>
+        <input id="saleAmount" type="text" inputmode="decimal" placeholder="Ex.: 85,00">
+      </div>
+      <div>
+        <label for="saleDate">Data</label>
+        <input id="saleDate" type="date">
+      </div>
+    </div>
+    <label for="saleDesc">Descrição (opcional)</label>
+    <input id="saleDesc" type="text" placeholder="Ex.: Pedido da Maria - 2 lanches">
+    <div class="spacer"></div>
+    <button class="btn btn-primary" style="width:100%" onclick="registrarVendaManual()">Registrar venda</button>
+  </div>
+
+  <div class="card" style="margin-bottom:12px">
+    <h3 style="margin:0 0 6px">🧾 Vendas registradas</h3>
+    <div id="salesList"></div>
+  </div>
+
+  <div class="card" style="margin-bottom:12px">
+    <h3 style="margin:0 0 4px">🏪 Minhas lojas</h3>
+    <p class="hint" style="margin:0 0 6px">Edite dados, comissão e taxa de entrega, ou exclua.</p>
+    <div id="panelStores"></div>
+    <div class="spacer"></div>
+    <button class="btn btn-soft" style="width:100%" onclick="showView('add')">➕ Cadastrar nova loja</button>
+  </div>
+
+  <div class="card form-card" style="margin-bottom:12px">
+    <h3 style="margin:0">📦 Produtos da loja</h3>
+    <label for="prodStore">Escolha a loja</label>
+    <select id="prodStore" onchange="renderPanelProducts()"></select>
+    <div id="panelProducts" style="margin-top:8px"></div>
+    <label for="pNome">Nome do produto</label>
+    <input id="pNome" type="text" placeholder="Ex.: X-Bacon">
+    <div class="row2">
+      <div>
+        <label for="pPreco">Preço (R$)</label>
+        <input id="pPreco" type="text" inputmode="decimal" placeholder="Ex.: 24,90">
+      </div>
+      <div>
+        <label for="pEmoji">Ícone</label>
+        <select id="pEmoji">
+          <option value="🍽️">🍽️ Comida</option><option value="🍔">🍔 Lanche</option><option value="🍕">🍕 Pizza</option>
+          <option value="🥤">🥤 Bebida</option><option value="🍰">🍰 Doce</option><option value="🥖">🥖 Pão</option>
+          <option value="👕">👕 Roupa</option><option value="👟">👟 Calçado</option><option value="🔧">🔧 Serviço</option>
+          <option value="🛒">🛒 Produto</option><option value="🎟️">🎟️ Ingresso</option><option value="✨">✨ Outro</option>
+        </select>
+      </div>
+    </div>
+    <label for="pDesc">Descrição (opcional)</label>
+    <input id="pDesc" type="text" placeholder="Ex.: Pão, hambúrguer, bacon e queijo">
+    <label for="pFoto">📸 Foto do produto (opcional)</label>
+    <input id="pFoto" type="file" accept="image/*" onchange="escolherFotoNovo(event)">
+    <p class="hint" style="margin:4px 0 0">Escolha da galeria. A foto é reduzida no celular pra carregar rápido pra todo mundo.</p>
+    <div id="pFotoPreview"></div>
+    <div class="spacer"></div>
+    <button class="btn btn-primary" style="width:100%" onclick="adicionarProduto()">Adicionar produto</button>
+  </div>
+
+  <div class="card">
+    <h3 style="margin:0 0 4px">💾 Backup</h3>
+    <p class="hint" style="margin:0 0 12px">Lojas e vendas ficam no servidor. Exporte o backup de vez em quando e guarde o arquivo — no plano grátis do Render, um novo deploy pode apagar os dados.</p>
+    <div class="actions" style="margin-top:0">
+      <button class="btn btn-soft" onclick="exportarBackup()">⬇️ Exportar backup</button>
+      <button class="btn btn-ghost" onclick="document.getElementById('importFile').click()">⬆️ Importar backup</button>
+      <input type="file" id="importFile" accept=".json,application/json" class="hidden" onchange="importarBackup(event)">
+    </div>
+    <div class="spacer"></div>
+    <button class="btn btn-danger" style="width:100%" onclick="confirmarRestaurar()">Restaurar exemplos e apagar meus dados</button>
+  </div>
+  <div class="spacer"></div>
+  <button class="btn btn-ghost" style="width:100%" onclick="sairPainel()">Sair do painel</button>
+  </div>
+</main>
+
+<nav aria-label="Navegação principal">
+  <div class="nav-inner">
+    <button class="nav-btn active" id="nav-explore" onclick="showView('explore')"><span class="ico">🏠</span>Explorar</button>
+    <button class="nav-btn" id="nav-cart" onclick="showView('cart')"><span class="ico">🛒</span>Carrinho<span class="cart-badge hidden" id="cartBadge">0</span></button>
+    <button class="nav-btn" id="nav-add" onclick="showView('add')"><span class="ico">➕</span>Cadastrar</button>
+    <button class="nav-btn" id="nav-panel" onclick="showView('panel')"><span class="ico">👑</span>Painel</button>
+  </div>
+</nav>
+
+<div id="modalRoot"></div>
+<div id="toastRoot"></div>
+
+<script>
+"use strict";
+/* GiraLocal ONLINE: catalogo, pedidos e painel vem do servidor.
+   So o carrinho fica neste aparelho. */
+var CATEGORIAS = ["Todos","Comida","Comércio","Serviços","Eventos"];
+var CAT_ICON = {"Todos":"✨","Comida":"🍔","Comércio":"🛍️","Serviços":"🔧","Eventos":"🎉"};
+var CAT_CLASS = {"Comida":"c-comida","Comércio":"c-comercio","Serviços":"c-servicos","Eventos":"c-eventos"};
+
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
+function fmt(v){ return (Number(v)||0).toLocaleString("pt-BR",{style:"currency",currency:"BRL"}); }
+function parseMoney(s){
+  if(typeof s==="number") return s;
+  var t=String(s||"").trim().replace(/[R$\s]/g,"");
+  if(!t) return 0;
+  if(t.indexOf(",")>-1) t=t.replace(/\./g,"").replace(",",".");
+  var n=parseFloat(t); return isNaN(n)?0:n;
+}
+function norm(s){ return String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,""); }
+function todayISO(){ var d=new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+function fmtDate(iso){ if(!iso) return ""; var p=iso.split("-"); return p.length===3 ? p[2]+"/"+p[1]+"/"+p[0] : iso; }
+
+/* ---------- Foto do produto ---------- */
+function fotoValida(v){ return typeof v==="string" && /^data:image\/(jpeg|png|webp);base64,/.test(v); }
+function thumbProduto(p, estilo){
+  if(p && fotoValida(p.imagem)){
+    return '<div class="p-emoji com-foto"'+(estilo?' style="'+estilo+'"':"")+'><img class="p-foto" src="'+esc(p.imagem)+'" alt="Foto de '+esc(p.nome||"produto")+'" loading="lazy"></div>';
+  }
+  return '<div class="p-emoji"'+(estilo?' style="'+estilo+'"':"")+'>'+esc((p&&p.emoji)||"🍽️")+'</div>';
+}
+/* Reduz a foto no celular: max ~800px, JPEG ~0.75; se ainda ficar pesada, reduz mais. */
+function comprimirFoto(file, pronto){
+  if(!file) return;
+  if(file.type && file.type.indexOf("image/")!==0){ toast("Escolha um arquivo de foto."); return; }
+  var url = URL.createObjectURL(file);
+  var img = new Image();
+  img.onload = function(){
+    URL.revokeObjectURL(url);
+    var tentativas = [[800,0.75],[700,0.7],[600,0.65],[480,0.6]];
+    var resultado = "";
+    for(var i=0;i<tentativas.length;i++){
+      var maxLado = tentativas[i][0], qualidade = tentativas[i][1];
+      var escala = Math.min(1, maxLado/Math.max(img.naturalWidth, img.naturalHeight));
+      var canvas = document.createElement("canvas");
+      canvas.width = Math.max(1, Math.round(img.naturalWidth*escala));
+      canvas.height = Math.max(1, Math.round(img.naturalHeight*escala));
+      var ctx = canvas.getContext("2d");
+      ctx.fillStyle = "#ffffff"; ctx.fillRect(0,0,canvas.width,canvas.height);
+      ctx.drawImage(img,0,0,canvas.width,canvas.height);
+      resultado = canvas.toDataURL("image/jpeg", qualidade);
+      if(resultado.length <= 380000) break;
+    }
+    if(!resultado || resultado.length > 440000){ toast("Essa foto ficou muito pesada. Tente outra."); return; }
+    pronto(resultado);
+  };
+  img.onerror = function(){ URL.revokeObjectURL(url); toast("Não consegui abrir essa foto. Tente outra."); };
+  img.src = url;
+}
+var fotoNovoProduto = "";
+function atualizarPreviewFotoNovo(){
+  var el = document.getElementById("pFotoPreview");
+  if(!el) return;
+  el.innerHTML = fotoNovoProduto
+    ? '<div class="foto-preview"><img src="'+esc(fotoNovoProduto)+'" alt="Foto escolhida">'+
+      '<button type="button" class="mini-btn danger" onclick="removerFotoNovo()">Remover foto</button></div>'
+    : "";
+}
+function escolherFotoNovo(event){
+  var file = event.target.files && event.target.files[0];
+  comprimirFoto(file, function(dataUrl){ fotoNovoProduto = dataUrl; atualizarPreviewFotoNovo(); toast("Foto pronta 📸"); });
+  event.target.value = "";
+}
+function removerFotoNovo(){
+  fotoNovoProduto = "";
+  var input = document.getElementById("pFoto"); if(input) input.value = "";
+  atualizarPreviewFotoNovo();
+}
+
+var state = { stores:[], sales:[], cart:loadCart() };
+var categoriaAtiva = "Todos";
+var currentStoreId = null;
+var allMonths = false;
+var deliveryMode = "entrega";
+var paymentMode = "Pix";
+var lastOrderSignature = "";
+var carregando = true;
+var tokenDono = "";
+try{ tokenDono = sessionStorage.getItem("giralocal_token") || ""; }catch(e){}
+
+function loadCart(){
+  try{
+    var c = JSON.parse(localStorage.getItem("giralocal_cart") || "null");
+    if(c && Array.isArray(c.items)) return c;
+  }catch(e){}
+  return {storeId:null, items:[]};
+}
+function saveCart(){ try{ localStorage.setItem("giralocal_cart", JSON.stringify(state.cart)); }catch(e){} }
+function storeById(id){ for(var i=0;i<state.stores.length;i++) if(state.stores[i].id===id) return state.stores[i]; return null; }
+
+function api(path, options){
+  options = options || {};
+  options.headers = options.headers || {};
+  if(options.body && typeof options.body !== "string"){
+    options.headers["Content-Type"] = "application/json";
+    options.body = JSON.stringify(options.body);
+  }
+  if(tokenDono) options.headers["Authorization"] = "Bearer " + tokenDono;
+  return fetch(path, options).then(function(r){
+    return r.json().catch(function(){ return {}; }).then(function(data){
+      if(!r.ok) throw new Error(data.erro || ("Erro " + r.status));
+      return data;
+    });
+  });
+}
+
+var toastTimer=null;
+function toast(msg){
+  var root=document.getElementById("toastRoot");
+  root.innerHTML='<div class="toast">'+esc(msg)+'</div>';
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(function(){ root.innerHTML=""; },3400);
+}
+
+function indicarGiraLocal(){
+  var texto="🛵 *GiraLocal — José Bonifácio - SP*\n"+
+    "Peça das lojas da nossa cidade num lugar só: comida, comércio e serviços. "+
+    "Escolha a loja, monte o pedido e envie pelo WhatsApp dela!\n"+
+    "👉 https://giralocal-jb.onrender.com";
+  window.open("https://wa.me/?text="+encodeURIComponent(texto),"_blank");
+}
+
+function carregarLojas(){
+  carregando = true; renderList();
+  return api("/api/lojas").then(function(data){
+    state.stores = data.stores || [];
+    carregando = false;
+    renderList(); updateCartBadge();
+    if(currentStoreId && !document.getElementById("view-store").classList.contains("hidden")) renderStore();
+    if(!document.getElementById("view-cart").classList.contains("hidden")) renderCart();
+  }).catch(function(){
+    carregando = false;
+    document.getElementById("listView").innerHTML =
+      '<div class="empty" style="grid-column:1/-1"><span class="big">📡</span>Não consegui carregar as lojas agora.<br>'+
+      'Se o servidor estava dormindo, espera uns 50 segundos e tenta de novo.<br><br>'+
+      '<button class="btn btn-primary" onclick="carregarLojas()">Tentar de novo</button></div>';
+  });
+}
+
+/* ---------- Navegação ---------- */
+function showView(v){
+  ["explore","store","cart","add","panel"].forEach(function(name){
+    document.getElementById("view-"+name).classList.toggle("hidden",name!==v);
+  });
+  ["explore","cart","add","panel"].forEach(function(name){
+    var el=document.getElementById("nav-"+name);
+    if(el) el.classList.toggle("active",name===v || (v==="store"&&name==="explore"));
+  });
+  if(v==="explore") renderList();
+  if(v==="cart") renderCart();
+  if(v==="add") renderAdd();
+  if(v==="panel") renderPanel();
+  window.scrollTo({top:0});
+}
+
+/* ---------- Explorar ---------- */
+function renderCats(){
+  document.getElementById("catsBar").innerHTML = CATEGORIAS.map(function(cat){
+    return '<button class="cat-btn '+(cat===categoriaAtiva?"active":"")+'" onclick="selecionarCategoria(\''+cat+'\')">'+CAT_ICON[cat]+" "+cat+"</button>";
+  }).join("");
+}
+function selecionarCategoria(cat){ categoriaAtiva=cat; renderCats(); renderList(); }
+
+function renderList(){
+  var busca = norm(document.getElementById("searchInput").value.trim());
+  var totalProdutos = state.stores.reduce(function(a,s){return a+(s.produtos?s.produtos.length:0);},0);
+  document.getElementById("statsBar").innerHTML =
+    '<div class="stat"><b>'+state.stores.length+'</b><span>lojas e locais</span></div>'+
+    '<div class="stat"><b>'+totalProdutos+'</b><span>produtos</span></div>'+
+    '<div class="stat"><b>JB - SP</b><span>sua cidade</span></div>';
+
+  var listView=document.getElementById("listView");
+  if(carregando && !state.stores.length){
+    listView.innerHTML='<div class="empty" style="grid-column:1/-1"><span class="big">🌀</span>Carregando lojas de José Bonifácio...</div>';
+    return;
+  }
+  var filtrados = state.stores.filter(function(item){
+    var matchCat = categoriaAtiva==="Todos" || item.categoria===categoriaAtiva;
+    var texto = norm(item.nome+" "+item.categoria+" "+(item.endereco||"")+" "+(item.promo||"")+" "+
+      (item.produtos||[]).map(function(p){return p.nome;}).join(" "));
+    return matchCat && (!busca || texto.indexOf(busca)>-1);
+  });
+  document.getElementById("listTitle").textContent =
+    categoriaAtiva==="Todos" ? "Lojas e locais" : CAT_ICON[categoriaAtiva]+" "+categoriaAtiva;
+  if(!filtrados.length){
+    listView.innerHTML='<div class="empty" style="grid-column:1/-1"><span class="big">🔍</span>Nenhum local encontrado aqui ainda.</div>';
+    return;
+  }
+  listView.innerHTML = filtrados.map(function(item){
+    var whatsLimpo=(item.whats||"").replace(/\D/g,"");
+    var linkWhats = whatsLimpo ? "https://wa.me/55"+whatsLimpo+"?text="+encodeURIComponent("Olá! Vi "+item.nome+" no GiraLocal.") : "";
+    var linkMapa = "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(item.nome+" "+(item.endereco||"")+" José Bonifácio SP");
+    var nProd=(item.produtos||[]).length;
+    return '<article class="card store-card">'+
+      '<div class="card-top"><div class="avatar '+(CAT_CLASS[item.categoria]||"")+'">'+esc(item.emoji||"🏪")+'</div>'+
+      '<div class="store-head"><h3>'+esc(item.nome)+'</h3><div class="badges">'+
+        '<span class="badge">'+esc(item.categoria)+'</span>'+
+        (item.exemplo?'<span class="badge exemplo">EXEMPLO</span>':"")+
+        (item.taxaEntrega>0?'<span class="badge fee">Entrega '+fmt(item.taxaEntrega)+'</span>':"")+
+      '</div></div></div>'+
+      (item.promo?'<div class="promo">🔥 '+esc(item.promo)+'</div>':"")+
+      '<p class="meta">📍 '+esc(item.endereco||"Endereço não informado")+'<br>🕐 '+esc(item.horario||"Horário não informado")+
+      (nProd?'<br>📦 '+nProd+(nProd===1?" produto":" produtos")+" para pedir":"")+'</p>'+
+      '<div class="actions">'+
+        '<button class="btn btn-primary" onclick="abrirLoja(\''+item.id+'\')">'+(nProd?"Ver produtos":"Ver loja")+'</button>'+
+        (linkWhats?'<a class="btn btn-whats" href="'+linkWhats+'" target="_blank" rel="noopener">💬 WhatsApp</a>':"")+
+        '<a class="btn btn-soft" href="'+linkMapa+'" target="_blank" rel="noopener">🧭 Rota</a>'+
+      '</div></article>';
+  }).join("");
+}
+
+/* ---------- Loja / produtos ---------- */
+function cartQty(productId){
+  var it=state.cart.items.filter(function(i){return i.productId===productId;})[0];
+  return it?it.qty:0;
+}
+function abrirLoja(id){ currentStoreId=id; renderStore(); showView("store"); }
+function renderStore(){
+  var s=storeById(currentStoreId);
+  var el=document.getElementById("storeDetail");
+  if(!s){ el.innerHTML='<div class="empty">Loja não encontrada.</div>'; return; }
+  var whatsLimpo=(s.whats||"").replace(/\D/g,"");
+  var linkWhats=whatsLimpo?"https://wa.me/55"+whatsLimpo+"?text="+encodeURIComponent("Olá! Vi "+s.nome+" no GiraLocal."):"";
+  var linkMapa="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(s.nome+" "+(s.endereco||"")+" José Bonifácio SP");
+  var html='<div class="card" style="margin-bottom:14px">'+
+    '<div class="card-top"><div class="avatar '+(CAT_CLASS[s.categoria]||"")+'">'+esc(s.emoji||"🏪")+'</div>'+
+    '<div class="store-head"><h3 style="font-size:1.25rem">'+esc(s.nome)+'</h3><div class="badges">'+
+      '<span class="badge">'+esc(s.categoria)+'</span>'+(s.exemplo?'<span class="badge exemplo">LOJA DE EXEMPLO</span>':"")+
+      (s.taxaEntrega>0?'<span class="badge fee">Entrega '+fmt(s.taxaEntrega)+'</span>':'<span class="badge">Sem taxa de entrega</span>')+
+    '</div></div></div>'+
+    (s.promo?'<div class="promo">🔥 '+esc(s.promo)+'</div>':"")+
+    '<p class="meta">📍 '+esc(s.endereco||"Endereço não informado")+'<br>🕐 '+esc(s.horario||"Horário não informado")+'</p>'+
+    '<div class="actions">'+
+      (linkWhats?'<a class="btn btn-whats" href="'+linkWhats+'" target="_blank" rel="noopener">💬 WhatsApp</a>':"")+
+      '<a class="btn btn-soft" href="'+linkMapa+'" target="_blank" rel="noopener">🧭 Ver rota</a>'+
+    '</div></div>';
+  html+='<h2 class="section-title">Produtos</h2>';
+  if(!(s.produtos||[]).length){
+    html+='<div class="empty"><span class="big">📦</span>Esta loja ainda não tem produtos cadastrados.<br>Peça direto pelo WhatsApp.</div>';
+  }else{
+    html+=s.produtos.map(function(p){
+      var q=(state.cart.storeId===s.id)?cartQty(p.id):0;
+      var control = q>0
+        ? '<div class="qty"><button class="minus" aria-label="Tirar um" onclick="mudarQtd(\''+s.id+'\',\''+p.id+'\',-1)">−</button><b>'+q+'</b>'+
+          '<button class="plus" aria-label="Adicionar um" onclick="mudarQtd(\''+s.id+'\',\''+p.id+'\',1)">+</button></div>'
+        : '<button class="add-btn" onclick="mudarQtd(\''+s.id+'\',\''+p.id+'\',1)">Adicionar</button>';
+      return '<div class="product">'+thumbProduto(p)+
+        '<div class="p-info"><h4>'+esc(p.nome)+'</h4>'+(p.desc?'<p>'+esc(p.desc)+'</p>':"")+
+        '<div class="p-price">'+fmt(p.preco)+'</div></div>'+control+'</div>';
+    }).join("");
+  }
+  var cartCount=state.cart.items.reduce(function(a,i){return a+i.qty;},0);
+  if(cartCount>0 && state.cart.storeId===s.id){
+    html+='<button class="btn btn-orange" style="width:100%;margin-top:6px" onclick="showView(\'cart\')">🛒 Ver carrinho ('+cartCount+(cartCount===1?" item":" itens")+') — '+fmt(cartSubtotal())+'</button>';
+  }
+  el.innerHTML=html;
+}
+
+/* ---------- Carrinho ---------- */
+function cartSubtotal(){
+  var s=storeById(state.cart.storeId); if(!s) return 0;
+  return state.cart.items.reduce(function(a,i){
+    var p=(s.produtos||[]).filter(function(x){return x.id===i.productId;})[0];
+    return a+(p?p.preco*i.qty:0);
+  },0);
+}
+function updateCartBadge(){
+  var n=state.cart.items.reduce(function(a,i){return a+i.qty;},0);
+  var b=document.getElementById("cartBadge");
+  b.textContent=n; b.classList.toggle("hidden",n===0);
+}
+function mudarQtd(storeId,productId,delta){
+  if(state.cart.storeId && state.cart.storeId!==storeId && state.cart.items.length && delta>0){
+    var outra=storeById(state.cart.storeId);
+    abrirConfirmacao("Trocar de loja?",
+      "Seu carrinho tem itens de "+(outra?outra.nome:"outra loja")+". Para pedir desta loja, o carrinho atual será esvaziado.",
+      "Esvaziar e continuar",function(){
+        state.cart={storeId:storeId,items:[]};
+        aplicarQtd(storeId,productId,delta);
+      });
+    return;
+  }
+  aplicarQtd(storeId,productId,delta);
+}
+function aplicarQtd(storeId,productId,delta){
+  state.cart.storeId=storeId;
+  var it=state.cart.items.filter(function(i){return i.productId===productId;})[0];
+  if(!it && delta>0){ it={productId:productId,qty:0}; state.cart.items.push(it); }
+  if(it){
+    it.qty+=delta;
+    if(it.qty<=0) state.cart.items=state.cart.items.filter(function(i){return i.productId!==productId;});
+  }
+  if(!state.cart.items.length) state.cart.storeId=null;
+  lastOrderSignature="";
+  saveCart(); updateCartBadge();
+  if(!document.getElementById("view-store").classList.contains("hidden")) renderStore();
+  if(!document.getElementById("view-cart").classList.contains("hidden")) renderCart();
+}
+function limparCarrinho(){
+  state.cart={storeId:null,items:[]}; lastOrderSignature="";
+  saveCart(); updateCartBadge(); renderCart(); toast("Carrinho esvaziado.");
+}
+function setDelivery(mode){ deliveryMode=mode; renderCart(); }
+function setPayment(mode){ paymentMode=mode; renderCart(); }
+
+function renderCart(){
+  var el=document.getElementById("cartContent");
+  var s=storeById(state.cart.storeId);
+  if(!s || !state.cart.items.length){
+    el.innerHTML='<div class="empty"><span class="big">🛒</span>Seu carrinho está vazio.<br>Escolha uma loja e adicione produtos.</div>'+
+      '<div class="spacer"></div><button class="btn btn-primary" style="width:100%" onclick="showView(\'explore\')">Ver lojas</button>';
+    return;
+  }
+  var subtotal=cartSubtotal();
+  var taxa=deliveryMode==="entrega"?(Number(s.taxaEntrega)||0):0;
+  var total=subtotal+taxa;
+  var itemsHtml=state.cart.items.map(function(i){
+    var p=(s.produtos||[]).filter(function(x){return x.id===i.productId;})[0];
+    if(!p) return "";
+    return '<div class="cart-item">'+thumbProduto(p,"width:44px;height:44px;font-size:22px")+
+      '<div class="p-info"><h4>'+esc(p.nome)+'</h4><p>'+fmt(p.preco)+' cada</p>'+
+      '<div class="p-price">'+fmt(p.preco*i.qty)+'</div></div>'+
+      '<div class="qty"><button class="minus" aria-label="Tirar um" onclick="mudarQtd(\''+s.id+'\',\''+p.id+'\',-1)">−</button><b>'+i.qty+'</b>'+
+      '<button class="plus" aria-label="Adicionar um" onclick="mudarQtd(\''+s.id+'\',\''+p.id+'\',1)">+</button></div></div>';
+  }).join("");
+
+  el.innerHTML=
+  '<div class="card" style="margin-bottom:12px">'+
+    '<h3 style="margin:0 0 2px">'+esc(s.emoji||"🏪")+" "+esc(s.nome)+(s.exemplo?' <span class="badge exemplo">EXEMPLO</span>':"")+'</h3>'+
+    itemsHtml+
+    '<div class="totals">'+
+      '<div class="line"><span>Subtotal</span><b>'+fmt(subtotal)+'</b></div>'+
+      '<div class="line"><span>'+(deliveryMode==="entrega"?"Taxa de entrega":"Retirada na loja")+'</span><b>'+(taxa>0?fmt(taxa):"Grátis")+'</b></div>'+
+      '<div class="line grand"><span>Total</span><b>'+fmt(total)+'</b></div>'+
+    '</div>'+
+    '<button class="mini-btn danger" style="margin-top:8px" onclick="limparCarrinho()">Esvaziar carrinho</button>'+
+  '</div>'+
+  '<div class="card form-card">'+
+    '<h3 style="margin:0">Como você quer receber?</h3>'+
+    '<div class="seg" role="group" aria-label="Entrega ou retirada">'+
+      '<button class="'+(deliveryMode==="entrega"?"active":"")+'" onclick="setDelivery(\'entrega\')">🛵 Entrega</button>'+
+      '<button class="'+(deliveryMode==="retirada"?"active":"")+'" onclick="setDelivery(\'retirada\')">🏪 Retirar na loja</button>'+
+    '</div>'+
+    '<label for="cNome">Seu nome</label>'+
+    '<input id="cNome" type="text" placeholder="Ex.: Maria Silva" autocomplete="name">'+
+    (deliveryMode==="entrega"
+      ? '<label for="cEndereco">Endereço de entrega</label><input id="cEndereco" type="text" placeholder="Rua, número, bairro e referência">'
+      : "")+
+    '<label>Pagamento</label>'+
+    '<div class="seg" role="group" aria-label="Forma de pagamento">'+
+      ["Pix","Cartão","Dinheiro"].map(function(p){
+        return '<button class="'+(paymentMode===p?"active":"")+'" onclick="setPayment(\''+p+'\')">'+p+'</button>';
+      }).join("")+
+    '</div>'+
+    (paymentMode==="Dinheiro"
+      ? '<label for="cTroco">Troco para quanto? (opcional)</label><input id="cTroco" type="text" inputmode="decimal" placeholder="Ex.: 100,00">'
+      : "")+
+    '<label for="cObs">Observação (opcional)</label>'+
+    '<input id="cObs" type="text" placeholder="Ex.: Sem cebola, por favor">'+
+    '<div class="spacer"></div>'+
+    '<button class="btn btn-whats" id="btnEnviarPedido" style="width:100%;font-size:1.02rem;padding:15px" onclick="enviarPedido()">💬 Enviar pedido pelo WhatsApp</button>'+
+    '<p class="hint" style="text-align:center">O pedido abre no WhatsApp da loja com itens e total prontos, e fica registrado no GiraLocal.</p>'+
+  '</div>';
+}
+
+function enviarPedido(){
+  var s=storeById(state.cart.storeId);
+  if(!s || !state.cart.items.length){ toast("Carrinho vazio."); return; }
+  var whats=(s.whats||"").replace(/\D/g,"");
+  if(!whats){ toast("Esta loja não tem WhatsApp cadastrado."); return; }
+  var nome=((document.getElementById("cNome")||{}).value||"").trim();
+  var enderecoEl=document.getElementById("cEndereco");
+  var endereco=enderecoEl?enderecoEl.value.trim():"";
+  if(deliveryMode==="entrega" && !endereco){ toast("Coloque o endereço de entrega."); if(enderecoEl) enderecoEl.focus(); return; }
+  var obs=((document.getElementById("cObs")||{}).value||"").trim();
+  var trocoEl=document.getElementById("cTroco");
+  var subtotal=cartSubtotal();
+  var taxa=deliveryMode==="entrega"?(Number(s.taxaEntrega)||0):0;
+  var total=subtotal+taxa;
+
+  var linhas=["*NOVO PEDIDO — GiraLocal*","Loja: "+s.nome,""];
+  state.cart.items.forEach(function(i){
+    var p=(s.produtos||[]).filter(function(x){return x.id===i.productId;})[0];
+    if(p) linhas.push(i.qty+"x "+p.nome+" — "+fmt(p.preco*i.qty));
+  });
+  linhas.push("");
+  linhas.push("Subtotal: "+fmt(subtotal));
+  linhas.push(deliveryMode==="entrega" ? "Taxa de entrega: "+(taxa>0?fmt(taxa):"Grátis") : "Retirada na loja");
+  linhas.push("*Total: "+fmt(total)+"*");
+  linhas.push("");
+  if(nome) linhas.push("Nome: "+nome);
+  if(deliveryMode==="entrega") linhas.push("Endereço: "+endereco);
+  linhas.push("Pagamento: "+paymentMode+(paymentMode==="Dinheiro"&&trocoEl&&trocoEl.value.trim()?" (troco para "+fmt(parseMoney(trocoEl.value))+")":""));
+  if(obs) linhas.push("Obs.: "+obs);
+  var linkWhats = "https://wa.me/55"+whats+"?text="+encodeURIComponent(linhas.join("\n"));
+
+  var signature=s.id+"|"+total.toFixed(2)+"|"+state.cart.items.map(function(i){return i.productId+"x"+i.qty;}).join(",");
+  if(signature===lastOrderSignature){
+    window.open(linkWhats,"_blank");
+    return;
+  }
+  var btn=document.getElementById("btnEnviarPedido");
+  if(btn){ btn.disabled=true; btn.textContent="Registrando pedido..."; }
+  api("/api/pedidos",{method:"POST",body:{
+    storeId:s.id,
+    items:state.cart.items.map(function(i){return {productId:i.productId,qty:i.qty};}),
+    nome:nome, endereco:endereco, deliveryMode:deliveryMode, paymentMode:paymentMode, obs:obs
+  }}).then(function(){
+    lastOrderSignature=signature;
+    window.open(linkWhats,"_blank");
+    toast("Pedido registrado e aberto no WhatsApp da loja ✅");
+    if(btn){ btn.disabled=false; btn.textContent="💬 Enviar pedido pelo WhatsApp"; }
+  }).catch(function(err){
+    if(btn){ btn.disabled=false; btn.textContent="💬 Enviar pedido pelo WhatsApp"; }
+    toast("Não consegui registrar no servidor ("+err.message+"). Abrindo o WhatsApp mesmo assim.");
+    window.open(linkWhats,"_blank");
+  });
+}
+
+/* ---------- Cadastrar (dono) ---------- */
+function renderAdd(){
+  var aviso=document.getElementById("addLoginAviso");
+  var form=document.getElementById("addFormCard");
+  if(!tokenDono){
+    aviso.classList.remove("hidden"); form.classList.add("hidden");
+  }else{
+    aviso.classList.add("hidden"); form.classList.remove("hidden");
+  }
+}
+function salvarLocal(){
+  if(!tokenDono){ showView("panel"); toast("Faça login no Painel do dono primeiro."); return; }
+  var nome=document.getElementById("fNome").value.trim();
+  if(!nome){ toast("Coloque pelo menos o nome do local."); document.getElementById("fNome").focus(); return; }
+  api("/api/dono/lojas",{method:"POST",body:{
+    nome:nome,
+    categoria:document.getElementById("fCat").value,
+    emoji:document.getElementById("fEmoji").value,
+    endereco:document.getElementById("fEndereco").value.trim(),
+    horario:document.getElementById("fHorario").value.trim(),
+    whats:document.getElementById("fWhats").value.replace(/\D/g,""),
+    promo:document.getElementById("fPromo").value.trim(),
+    taxaEntrega:parseMoney(document.getElementById("fTaxa").value),
+    comissao:parseMoney(document.getElementById("fComissao").value)||10
+  }}).then(function(data){
+    ["fNome","fEndereco","fHorario","fWhats","fPromo","fTaxa","fComissao"].forEach(function(id){document.getElementById(id).value="";});
+    categoriaAtiva="Todos"; renderCats();
+    toast("✅ "+nome+" cadastrado para todo mundo! Adicione produtos no Painel.");
+    return carregarLojas().then(function(){ abrirLoja(data.store.id); });
+  }).catch(tratarErroDono);
+}
+
+/* ---------- Login / estado do dono ---------- */
+function tratarErroDono(err){
+  if(/login/i.test(err.message)){
+    tokenDono=""; try{ sessionStorage.removeItem("giralocal_token"); }catch(e){}
+    toast("Sessão expirada. Faça login de novo no Painel.");
+    showView("panel");
+  }else{
+    toast("Erro: "+err.message);
+  }
+}
+function fazerLogin(){
+  var senha=document.getElementById("loginSenha").value;
+  if(!senha){ toast("Digite a senha do dono."); return; }
+  api("/api/login",{method:"POST",body:{senha:senha}}).then(function(data){
+    tokenDono=data.token;
+    try{ sessionStorage.setItem("giralocal_token",tokenDono); }catch(e){}
+    document.getElementById("loginSenha").value="";
+    toast("Bem-vindo, dono! 👑");
+    renderPanel();
+  }).catch(function(err){ toast(err.message); });
+}
+function sairPainel(){
+  tokenDono=""; state.sales=[];
+  try{ sessionStorage.removeItem("giralocal_token"); }catch(e){}
+  renderPanel(); toast("Você saiu do painel.");
+}
+function carregarEstadoDono(){
+  return api("/api/dono/estado").then(function(data){
+    /* lojas do dono trazem a comissao; mantem no mesmo state */
+    state.stores=data.stores||[];
+    state.sales=data.sales||[];
+  });
+}
+
+/* ---------- Vendas e comissão ---------- */
+function registrarVendaManual(){
+  var storeId=document.getElementById("saleStore").value;
+  var amount=parseMoney(document.getElementById("saleAmount").value);
+  if(!storeId){ toast("Cadastre uma loja primeiro."); return; }
+  if(amount<=0){ toast("Coloque o valor da venda."); document.getElementById("saleAmount").focus(); return; }
+  api("/api/dono/vendas",{method:"POST",body:{
+    storeId:storeId, amount:amount,
+    date:document.getElementById("saleDate").value||todayISO(),
+    desc:document.getElementById("saleDesc").value.trim()
+  }}).then(function(data){
+    document.getElementById("saleAmount").value="";
+    document.getElementById("saleDesc").value="";
+    toast("✅ Venda de "+fmt(amount)+" registrada. Sua comissão: "+fmt(data.venda.commission));
+    renderPanel();
+  }).catch(tratarErroDono);
+}
+function filteredSales(){
+  if(allMonths) return state.sales.slice();
+  var m=document.getElementById("monthFilter").value;
+  if(!m) return state.sales.slice();
+  return state.sales.filter(function(v){return (v.date||"").slice(0,7)===m;});
+}
+function toggleAllMonths(){
+  allMonths=!allMonths;
+  document.getElementById("allMonthsBtn").textContent=allMonths?"Ver só o mês escolhido":"Ver todos os meses";
+  renderPanelConteudo();
+}
+function marcarPaga(id){
+  var v=state.sales.filter(function(x){return x.id===id;})[0];
+  if(!v) return;
+  api("/api/dono/vendas/"+encodeURIComponent(id),{method:"PATCH",body:{paid:!v.paid}})
+    .then(function(){ renderPanel(); })
+    .catch(tratarErroDono);
+}
+function receberDaLoja(storeId){
+  var pendentes=filteredSales().filter(function(v){return v.storeId===storeId && !v.paid;});
+  if(!pendentes.length) return;
+  var total=pendentes.reduce(function(a,v){return a+v.commission;},0);
+  var s=storeById(storeId);
+  abrirConfirmacao("Marcar como recebido?",
+    (s?s.nome:"A loja")+" te deve "+fmt(total)+" de comissão no período escolhido. Marcar tudo como recebido?",
+    "Recebi ✅",function(){
+      api("/api/dono/vendas/receber-loja",{method:"POST",body:{
+        storeId:storeId, month:allMonths?null:document.getElementById("monthFilter").value
+      }}).then(function(){ toast("Comissão recebida ✅ "+fmt(total)); renderPanel(); })
+      .catch(tratarErroDono);
+    });
+}
+function excluirVenda(id){
+  abrirConfirmacao("Excluir venda?","Esta venda e a comissão dela saem do controle.","Excluir",function(){
+    api("/api/dono/vendas/"+encodeURIComponent(id),{method:"DELETE"})
+      .then(function(){ toast("Venda excluída."); renderPanel(); })
+      .catch(tratarErroDono);
+  });
+}
+
+/* ---------- Painel ---------- */
+function renderPanel(){
+  var login=document.getElementById("panelLogin");
+  var conteudo=document.getElementById("panelConteudo");
+  if(!tokenDono){
+    login.classList.remove("hidden"); conteudo.classList.add("hidden");
+    return;
+  }
+  login.classList.add("hidden"); conteudo.classList.remove("hidden");
+  carregarEstadoDono().then(renderPanelConteudo).catch(tratarErroDono);
+}
+function renderPanelConteudo(){
+  var mf=document.getElementById("monthFilter");
+  if(!mf.value) mf.value=todayISO().slice(0,7);
+  var sd=document.getElementById("saleDate");
+  if(!sd.value) sd.value=todayISO();
+
+  var vendas=filteredSales();
+  var totalVendas=vendas.reduce(function(a,v){return a+v.amount;},0);
+  var pendente=vendas.filter(function(v){return !v.paid;}).reduce(function(a,v){return a+v.commission;},0);
+  var recebida=vendas.filter(function(v){return v.paid;}).reduce(function(a,v){return a+v.commission;},0);
+  document.getElementById("kpis").innerHTML=
+    '<div class="kpi warn"><span>A receber</span><b>'+fmt(pendente)+'</b></div>'+
+    '<div class="kpi"><span>Já recebido</span><b>'+fmt(recebida)+'</b></div>'+
+    '<div class="kpi"><span>Vendas no período</span><b>'+fmt(totalVendas)+'</b></div>'+
+    '<div class="kpi"><span>Nº de vendas</span><b>'+vendas.length+'</b></div>';
+
+  var porLoja={};
+  vendas.forEach(function(v){
+    if(!porLoja[v.storeId]) porLoja[v.storeId]={nome:v.storeName,vendas:0,total:0,pendente:0,recebida:0};
+    var g=porLoja[v.storeId];
+    g.vendas++; g.total+=v.amount;
+    if(v.paid) g.recebida+=v.commission; else g.pendente+=v.commission;
+  });
+  var ids=Object.keys(porLoja);
+  document.getElementById("commissionByStore").innerHTML = ids.length ? ids.map(function(id){
+    var g=porLoja[id]; var s=storeById(id);
+    return '<div class="list-row"><div class="grow"><h4>'+esc(g.nome)+(s&&s.exemplo?' <span class="badge exemplo">EXEMPLO</span>':"")+'</h4>'+
+      '<p>'+g.vendas+(g.vendas===1?" venda":" vendas")+" • "+fmt(g.total)+" vendidos"+(s?" • comissão "+(Number(s.comissao)||0)+"%":"")+'</p>'+
+      '<p>A receber: <b style="color:var(--amber)">'+fmt(g.pendente)+'</b> • Recebido: <b style="color:var(--primary-dark)">'+fmt(g.recebida)+'</b></p></div>'+
+      (g.pendente>0?'<button class="mini-btn paid" onclick="receberDaLoja(\''+id+'\')">Recebi</button>':'<span class="pill-paid">EM DIA</span>')+
+      '</div>';
+  }).join("") : '<p class="hint" style="margin:6px 0">Nenhuma venda neste período ainda. Registre uma venda abaixo ou faça um pedido pelo carrinho para testar.</p>';
+
+  var opts=state.stores.map(function(s){
+    return '<option value="'+s.id+'">'+esc(s.nome)+(s.exemplo?" (exemplo)":"")+" — comissão "+(Number(s.comissao)||0)+"%</option>";
+  }).join("");
+  var saleStore=document.getElementById("saleStore");
+  var prevSale=saleStore.value;
+  saleStore.innerHTML=opts||'<option value="">Nenhuma loja cadastrada</option>';
+  if(prevSale && storeById(prevSale)) saleStore.value=prevSale;
+  var prodStore=document.getElementById("prodStore");
+  var prevProd=prodStore.value;
+  prodStore.innerHTML=opts||'<option value="">Nenhuma loja cadastrada</option>';
+  if(prevProd && storeById(prevProd)) prodStore.value=prevProd;
+  renderPanelProducts();
+
+  document.getElementById("salesList").innerHTML = vendas.length ? vendas.map(function(v){
+    return '<div class="list-row"><div class="grow"><h4>'+esc(v.storeName)+' — '+fmt(v.amount)+'</h4>'+
+      '<p>'+fmtDate(v.date)+(v.desc?" • "+esc(v.desc):"")+'</p>'+
+      '<p>Sua comissão ('+v.commissionPct+'%): <b>'+fmt(v.commission)+'</b> '+
+      (v.paid?'<span class="pill-paid">RECEBIDA</span>':'<span class="pill-pending">A RECEBER</span>')+'</p></div>'+
+      '<button class="mini-btn '+(v.paid?"":"paid")+'" onclick="marcarPaga(\''+v.id+'\')">'+(v.paid?"Desfazer":"Recebi")+'</button>'+
+      '<button class="mini-btn danger" aria-label="Excluir venda" onclick="excluirVenda(\''+v.id+'\')">🗑️</button></div>';
+  }).join("") : '<p class="hint" style="margin:6px 0">Nenhuma venda registrada neste período.</p>';
+
+  document.getElementById("panelStores").innerHTML = state.stores.length ? state.stores.map(function(s){
+    return '<div class="list-row"><div class="avatar '+(CAT_CLASS[s.categoria]||"")+'" style="width:44px;height:44px;font-size:22px;border-radius:12px">'+esc(s.emoji||"🏪")+'</div>'+
+      '<div class="grow"><h4>'+esc(s.nome)+(s.exemplo?' <span class="badge exemplo">EXEMPLO</span>':"")+'</h4>'+
+      '<p>'+esc(s.categoria)+' • comissão '+(Number(s.comissao)||0)+'% • entrega '+(s.taxaEntrega>0?fmt(s.taxaEntrega):"grátis")+' • '+((s.produtos||[]).length)+' produtos</p></div>'+
+      '<button class="mini-btn" onclick="editarLoja(\''+s.id+'\')">Editar</button>'+
+      '<button class="mini-btn danger" aria-label="Excluir loja" onclick="excluirLoja(\''+s.id+'\')">🗑️</button></div>';
+  }).join("") : '<p class="hint">Nenhuma loja cadastrada.</p>';
+}
+
+function renderPanelProducts(){
+  var sel=document.getElementById("prodStore");
+  var s=sel?storeById(sel.value):null;
+  var el=document.getElementById("panelProducts");
+  if(!el) return;
+  if(!s){ el.innerHTML='<p class="hint">Cadastre uma loja primeiro.</p>'; return; }
+  el.innerHTML = (s.produtos||[]).length ? s.produtos.map(function(p){
+    return '<div class="list-row">'+thumbProduto(p,"width:48px;height:48px;font-size:20px;border-radius:12px")+
+      '<div class="grow"><h4>'+esc(p.nome)+'</h4><p>'+fmt(p.preco)+(p.desc?" • "+esc(p.desc):"")+'</p></div>'+
+      '<button class="mini-btn" onclick="editarProduto(\''+s.id+'\',\''+p.id+'\')">Editar</button>'+
+      '<button class="mini-btn danger" aria-label="Excluir produto" onclick="excluirProduto(\''+s.id+'\',\''+p.id+'\')">🗑️</button></div>';
+  }).join("") : '<p class="hint" style="margin:6px 0">Nenhum produto nesta loja ainda. Adicione abaixo.</p>';
+}
+function adicionarProduto(){
+  var storeId=document.getElementById("prodStore").value;
+  var nome=document.getElementById("pNome").value.trim();
+  if(!storeId){ toast("Cadastre uma loja primeiro."); return; }
+  if(!nome){ toast("Coloque o nome do produto."); document.getElementById("pNome").focus(); return; }
+  api("/api/dono/lojas/"+encodeURIComponent(storeId)+"/produtos",{method:"POST",body:{
+    nome:nome,
+    preco:parseMoney(document.getElementById("pPreco").value),
+    emoji:document.getElementById("pEmoji").value,
+    desc:document.getElementById("pDesc").value.trim(),
+    imagem:fotoNovoProduto || ""
+  }}).then(function(){
+    document.getElementById("pNome").value="";
+    document.getElementById("pPreco").value="";
+    document.getElementById("pDesc").value="";
+    removerFotoNovo();
+    toast("✅ Produto adicionado para todo mundo!");
+    renderPanel();
+  }).catch(tratarErroDono);
+}
+function excluirProduto(storeId,productId){
+  abrirConfirmacao("Excluir produto?","Ele sai do catálogo para todo mundo.","Excluir",function(){
+    api("/api/dono/lojas/"+encodeURIComponent(storeId)+"/produtos/"+encodeURIComponent(productId),{method:"DELETE"})
+      .then(function(){ toast("Produto excluído."); renderPanel(); })
+      .catch(tratarErroDono);
+  });
+}
+function excluirLoja(id){
+  var s=storeById(id);
+  abrirConfirmacao("Excluir loja?",
+    "Excluir "+(s?s.nome:"esta loja")+" e os produtos dela do GiraLocal? As vendas já registradas continuam no controle.",
+    "Excluir loja",function(){
+      api("/api/dono/lojas/"+encodeURIComponent(id),{method:"DELETE"})
+        .then(function(){
+          if(state.cart.storeId===id){ state.cart={storeId:null,items:[]}; saveCart(); updateCartBadge(); }
+          toast("Loja excluída."); renderPanel();
+        })
+        .catch(tratarErroDono);
+    });
+}
+
+/* ---------- Modais ---------- */
+function fecharModal(){ document.getElementById("modalRoot").innerHTML=""; }
+function abrirModal(html){
+  document.getElementById("modalRoot").innerHTML =
+    '<div class="overlay" onclick="if(event.target===this)fecharModal()"><div class="modal">'+html+'</div></div>';
+}
+var confirmCallback=null;
+function abrirConfirmacao(titulo,texto,botao,onOk){
+  confirmCallback=onOk;
+  abrirModal('<h3>'+esc(titulo)+'</h3><p class="hint" style="font-size:.95rem">'+esc(texto)+'</p>'+
+    '<div class="actions"><button class="btn btn-ghost" onclick="fecharModal()">Cancelar</button>'+
+    '<button class="btn btn-primary" onclick="confirmarAcao()">'+esc(botao)+'</button></div>');
+}
+function confirmarAcao(){ var cb=confirmCallback; fecharModal(); if(cb) cb(); }
+
+var editingStoreId=null;
+function editarLoja(id){
+  var s=storeById(id); if(!s) return;
+  editingStoreId=id;
+  abrirModal('<h3>Editar loja</h3><div class="form-card">'+
+    '<label>Nome</label><input id="eNome" value="'+esc(s.nome)+'">'+
+    '<label>Categoria</label><select id="eCat">'+
+      CATEGORIAS.slice(1).map(function(c){return '<option '+(c===s.categoria?"selected":"")+'>'+c+'</option>';}).join("")+
+    '</select>'+
+    '<label>Ícone (emoji)</label><input id="eEmoji" value="'+esc(s.emoji||"🏪")+'">'+
+    '<label>Endereço</label><input id="eEndereco" value="'+esc(s.endereco||"")+'">'+
+    '<label>Horário</label><input id="eHorario" value="'+esc(s.horario||"")+'">'+
+    '<label>WhatsApp (com DDD)</label><input id="eWhats" type="tel" value="'+esc(s.whats||"")+'">'+
+    '<label>Destaque / promoção</label><input id="ePromo" value="'+esc(s.promo||"")+'">'+
+    '<div class="row2"><div><label>Taxa de entrega (R$)</label><input id="eTaxa" inputmode="decimal" value="'+String(s.taxaEntrega||0).replace(".",",")+'"></div>'+
+    '<div><label>Minha comissão (%)</label><input id="eComissao" inputmode="decimal" value="'+String(s.comissao||0).replace(".",",")+'"></div></div>'+
+    '<div class="actions"><button class="btn btn-ghost" onclick="fecharModal()">Cancelar</button>'+
+    '<button class="btn btn-primary" onclick="salvarEdicaoLoja()">Salvar</button></div></div>');
+}
+function salvarEdicaoLoja(){
+  var nome=document.getElementById("eNome").value.trim();
+  if(!nome){ toast("Coloque o nome da loja."); return; }
+  api("/api/dono/lojas/"+encodeURIComponent(editingStoreId),{method:"PUT",body:{
+    nome:nome,
+    categoria:document.getElementById("eCat").value,
+    emoji:document.getElementById("eEmoji").value.trim()||"🏪",
+    endereco:document.getElementById("eEndereco").value.trim(),
+    horario:document.getElementById("eHorario").value.trim(),
+    whats:document.getElementById("eWhats").value.replace(/\D/g,""),
+    promo:document.getElementById("ePromo").value.trim(),
+    taxaEntrega:parseMoney(document.getElementById("eTaxa").value),
+    comissao:parseMoney(document.getElementById("eComissao").value)
+  }}).then(function(){ fecharModal(); toast("Loja atualizada ✅"); renderPanel(); })
+  .catch(tratarErroDono);
+}
+
+var editingProduct=null;
+var fotoEdicaoProduto="";
+function atualizarPreviewFotoEdicao(){
+  var el=document.getElementById("epFotoPreview");
+  if(!el) return;
+  el.innerHTML = fotoEdicaoProduto
+    ? '<div class="foto-preview"><img src="'+esc(fotoEdicaoProduto)+'" alt="Foto do produto">'+
+      '<button type="button" class="mini-btn danger" onclick="removerFotoEdicao()">Remover foto</button></div>'
+    : '<p class="hint" style="margin:6px 0 0">Sem foto: aparece o emoji.</p>';
+}
+function escolherFotoEdicao(event){
+  var file=event.target.files && event.target.files[0];
+  comprimirFoto(file,function(dataUrl){ fotoEdicaoProduto=dataUrl; atualizarPreviewFotoEdicao(); toast("Foto pronta 📸"); });
+  event.target.value="";
+}
+function removerFotoEdicao(){
+  fotoEdicaoProduto="";
+  var input=document.getElementById("epFoto"); if(input) input.value="";
+  atualizarPreviewFotoEdicao();
+}
+function editarProduto(storeId,productId){
+  var s=storeById(storeId); if(!s) return;
+  var p=(s.produtos||[]).filter(function(x){return x.id===productId;})[0];
+  if(!p) return;
+  editingProduct={storeId:storeId,productId:productId};
+  fotoEdicaoProduto=fotoValida(p.imagem)?p.imagem:"";
+  abrirModal('<h3>Editar produto</h3><div class="form-card">'+
+    '<label>Nome</label><input id="epNome" value="'+esc(p.nome)+'">'+
+    '<div class="row2"><div><label>Preço (R$)</label><input id="epPreco" inputmode="decimal" value="'+String(p.preco).replace(".",",")+'"></div>'+
+    '<div><label>Ícone (emoji)</label><input id="epEmoji" value="'+esc(p.emoji||"🍽️")+'"></div></div>'+
+    '<label>Descrição</label><input id="epDesc" value="'+esc(p.desc||"")+'">'+
+    '<label>📸 Foto do produto</label><input id="epFoto" type="file" accept="image/*" onchange="escolherFotoEdicao(event)">'+
+    '<div id="epFotoPreview"></div>'+
+    '<div class="actions"><button class="btn btn-ghost" onclick="fecharModal()">Cancelar</button>'+
+    '<button class="btn btn-primary" onclick="salvarEdicaoProduto()">Salvar</button></div></div>');
+  atualizarPreviewFotoEdicao();
+}
+function salvarEdicaoProduto(){
+  if(!editingProduct) return;
+  var nome=document.getElementById("epNome").value.trim();
+  if(!nome){ toast("Coloque o nome do produto."); return; }
+  api("/api/dono/lojas/"+encodeURIComponent(editingProduct.storeId)+"/produtos/"+encodeURIComponent(editingProduct.productId),
+    {method:"PUT",body:{
+      nome:nome,
+      preco:parseMoney(document.getElementById("epPreco").value),
+      emoji:document.getElementById("epEmoji").value.trim()||"🍽️",
+      desc:document.getElementById("epDesc").value.trim(),
+      imagem:fotoEdicaoProduto || ""
+    }}).then(function(){ fecharModal(); toast("Produto atualizado ✅"); renderPanel(); })
+    .catch(tratarErroDono);
+}
+
+/* ---------- Backup ---------- */
+function exportarBackup(){
+  fetch("/api/dono/backup",{headers:{"Authorization":"Bearer "+tokenDono}})
+    .then(function(r){ if(!r.ok) throw new Error("login"); return r.blob(); })
+    .then(function(blob){
+      var a=document.createElement("a");
+      a.href=URL.createObjectURL(blob);
+      a.download="giralocal-backup-"+todayISO()+".json";
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function(){ URL.revokeObjectURL(a.href); },2000);
+      toast("Backup exportado 💾 Guarde esse arquivo!");
+    }).catch(tratarErroDono);
+}
+function importarBackup(ev){
+  var file=ev.target.files && ev.target.files[0];
+  ev.target.value="";
+  if(!file) return;
+  var reader=new FileReader();
+  reader.onload=function(){
+    var dados;
+    try{ dados=JSON.parse(reader.result); }
+    catch(e){ toast("Arquivo inválido. Escolha o backup .json do GiraLocal."); return; }
+    if(!dados || !Array.isArray(dados.stores)){ toast("Arquivo inválido: faltam as lojas."); return; }
+    abrirConfirmacao("Importar backup?",
+      "Isso troca TODAS as lojas e vendas do servidor pelas do arquivo ("+dados.stores.length+" lojas). Continuar?",
+      "Importar",function(){
+        api("/api/dono/importar",{method:"POST",body:dados})
+          .then(function(){ toast("Backup importado ✅"); renderPanel(); carregarLojas(); })
+          .catch(tratarErroDono);
+      });
+  };
+  reader.readAsText(file);
+}
+function confirmarRestaurar(){
+  abrirConfirmacao("Restaurar exemplos?",
+    "Isso apaga todas as lojas e vendas do servidor e volta só as 3 lojas de exemplo. Exporte o backup antes se quiser guardar.",
+    "Restaurar",function(){
+      api("/api/dono/restaurar-exemplos",{method:"POST",body:{}})
+        .then(function(){
+          state.cart={storeId:null,items:[]}; saveCart(); updateCartBadge();
+          toast("Exemplos restaurados."); renderPanel(); carregarLojas();
+        })
+        .catch(tratarErroDono);
+    });
+}
+
+/* ---------- Início ---------- */
+document.getElementById("searchInput").addEventListener("input",renderList);
+document.getElementById("loginSenha").addEventListener("keydown",function(ev){
+  if(ev.key==="Enter") fazerLogin();
+});
+renderCats();
+renderList();
+updateCartBadge();
+carregarLojas();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,141 @@
+{
+  "stores": [
+    {
+      "id": "ex1",
+      "exemplo": true,
+      "nome": "Padaria & Café Central",
+      "categoria": "Comida",
+      "emoji": "🥖",
+      "endereco": "Centro - José Bonifácio",
+      "horario": "Todos os dias, 06h às 20h",
+      "whats": "17999990001",
+      "promo": "Café + pão na chapa por R$ 8 até 10h",
+      "taxaEntrega": 4,
+      "comissao": 10,
+      "produtos": [
+        {
+          "id": "ex1p1",
+          "nome": "Café + pão na chapa",
+          "preco": 8,
+          "emoji": "☕",
+          "desc": "Combo da manhã, até às 10h"
+        },
+        {
+          "id": "ex1p2",
+          "nome": "Pão francês (unidade)",
+          "preco": 1.2,
+          "emoji": "🥖",
+          "desc": "Saindo do forno toda hora"
+        },
+        {
+          "id": "ex1p3",
+          "nome": "Coxinha de frango",
+          "preco": 7,
+          "emoji": "🍗",
+          "desc": "Massa crocante, recheio cremoso"
+        },
+        {
+          "id": "ex1p4",
+          "nome": "Fatia de bolo de cenoura",
+          "preco": 9.5,
+          "emoji": "🍰",
+          "desc": "Com cobertura de chocolate"
+        },
+        {
+          "id": "ex1p5",
+          "nome": "Suco de laranja 500ml",
+          "preco": 10,
+          "emoji": "🥤",
+          "desc": "Feito na hora"
+        }
+      ]
+    },
+    {
+      "id": "ex2",
+      "exemplo": true,
+      "nome": "Borracharia Rápida 24h",
+      "categoria": "Serviços",
+      "emoji": "🔧",
+      "endereco": "Av. da Saudade, 450",
+      "horario": "Seg a Dom, 07h às 22h",
+      "whats": "17999990002",
+      "promo": "Socorro na cidade em até 20 min",
+      "taxaEntrega": 0,
+      "comissao": 8,
+      "produtos": [
+        {
+          "id": "ex2p1",
+          "nome": "Remendo de pneu (carro)",
+          "preco": 35,
+          "emoji": "🛞",
+          "desc": "Conserto e calibragem inclusos"
+        },
+        {
+          "id": "ex2p2",
+          "nome": "Remendo de pneu (moto)",
+          "preco": 25,
+          "emoji": "🏍️",
+          "desc": "Conserto rápido"
+        },
+        {
+          "id": "ex2p3",
+          "nome": "Socorro na cidade",
+          "preco": 50,
+          "emoji": "🚗",
+          "desc": "Vamos até você em José Bonifácio"
+        },
+        {
+          "id": "ex2p4",
+          "nome": "Calibragem completa",
+          "preco": 10,
+          "emoji": "🔧",
+          "desc": "Os 4 pneus + estepe"
+        }
+      ]
+    },
+    {
+      "id": "ex3",
+      "exemplo": true,
+      "nome": "Moda & Estilo JB",
+      "categoria": "Comércio",
+      "emoji": "👕",
+      "endereco": "Rua do Comércio, 310",
+      "horario": "Seg a Sáb, 09h às 18h",
+      "whats": "17999990003",
+      "promo": "Nova coleção com 15% off na semana",
+      "taxaEntrega": 6,
+      "comissao": 12,
+      "produtos": [
+        {
+          "id": "ex3p1",
+          "nome": "Camiseta básica",
+          "preco": 49.9,
+          "emoji": "👕",
+          "desc": "Várias cores, P ao GG"
+        },
+        {
+          "id": "ex3p2",
+          "nome": "Calça jeans",
+          "preco": 119.9,
+          "emoji": "👖",
+          "desc": "Modelagem slim"
+        },
+        {
+          "id": "ex3p3",
+          "nome": "Vestido florido",
+          "preco": 89.9,
+          "emoji": "👗",
+          "desc": "Coleção nova"
+        },
+        {
+          "id": "ex3p4",
+          "nome": "Boné aba reta",
+          "preco": 39.9,
+          "emoji": "🧢",
+          "desc": "Ajustável"
+        }
+      ]
+    }
+  ],
+  "sales": []
+}

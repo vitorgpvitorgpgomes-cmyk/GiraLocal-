@@ -1,0 +1,1 @@
+{"description":"GiraLocal ONLINE - lojas de José Bonifácio-SP, pedidos no WhatsApp e painel do dono com comissão","engines":{"node":">=18"},"main":"servidor.js","name":"giralocal-servidor","scripts":{"start":"node servidor.js"},"version":"1.0.0"}

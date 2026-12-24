@@ -1,6 +1,20 @@
 {
   "stores": [
     {
+      "id": "my0svga3lhnmgq",
+      "exemplo": false,
+      "nome": "Langerie Tália",
+      "categoria": "Serviços",
+      "emoji": "👕",
+      "endereco": "Rua dos ipês número 50",
+      "horario": "Segunda a domingo",
+      "whats": "5517996832838",
+      "promo": "",
+      "taxaEntrega": 5,
+      "comissao": 5,
+      "produtos": []
+    },
+    {
       "id": "ex1",
       "exemplo": true,
       "nome": "Padaria & Café Central",
